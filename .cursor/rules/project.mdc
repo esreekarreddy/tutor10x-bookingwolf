@@ -1,0 +1,46 @@
+---
+description: "Core project rules for Booking Wolf hackathon - Next.js 15, Tailwind, Ollama"
+globs: "**/*.tsx, **/*.ts"
+alwaysApply: true
+---
+
+# Booking Wolf Hackathon Project Rules
+
+## Tech Stack
+- Next.js 15 (App Router)
+- TypeScript (strict mode)
+- Tailwind CSS + shadcn/ui
+- Ollama for AI (NOT OpenAI/Claude)
+- Supabase for database (optional)
+
+## Code Style
+- Use Server Components by default
+- Add 'use client' only for interactivity
+- Use Tailwind utility classes exclusively
+- Use lucide-react for icons
+- Use zod for validation
+
+## Ollama Integration
+- Always use ollama-ai-provider-v2 with Vercel AI SDK
+- Wrap AI calls in Server Actions
+- Use streamText for chat responses
+- Default model: llama3.2
+
+## File Structure
+- Pages: src/app/
+- Components: src/components/
+- UI primitives: src/components/ui/
+- Utils: src/lib/
+- Types: src/types/
+
+## Patterns
+- Responsive: use max-w-7xl mx-auto px-4
+- Cards: use bg-white/10 backdrop-blur-lg rounded-2xl
+- Buttons: use shadcn Button component
+- Forms: use shadcn Form with zod
+
+## DO NOT
+- Use OpenAI or Anthropic SDKs directly
+- Use inline styles
+- Skip TypeScript types
+- Use any or @ts-ignore

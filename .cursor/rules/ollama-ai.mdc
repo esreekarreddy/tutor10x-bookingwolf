@@ -1,0 +1,69 @@
+---
+description: "Ollama AI integration with local/cloud switching"
+globs: "src/app/api/**/*.ts, src/actions/**/*.ts, src/lib/agents.ts"
+---
+
+# Ollama AI Integration
+
+## ALWAYS Use the Agents Library
+Instead of creating Ollama clients directly, use the pre-built agents:
+
+```typescript
+import { 
+  runTaskAgent,      // General tasks, chat
+  streamTaskAgent,   // Streaming chat
+  runCoderAgent,     // Structured extraction
+  runAgentPipeline,  // Both agents together
+  getAgentInfo       // Check current mode
+} from '@/lib/agents';
+```
+
+## Why Use Agents Library
+- Auto-switches between LOCAL and CLOUD based on `OLLAMA_MODE` env var
+- Uses your best local models (qwen2.5:7b, devstral-small-2:24b)
+- Handles API key for cloud deployment automatically
+
+## Quick Examples
+
+### Chat Response
+```typescript
+const response = await runTaskAgent("Find hotels in Sydney");
+```
+
+### Streaming
+```typescript
+const stream = await streamTaskAgent("Recommend activities");
+for await (const chunk of stream.textStream) {
+  console.log(chunk);
+}
+```
+
+### Structured Extraction
+```typescript
+import { z } from 'zod';
+
+const Schema = z.object({
+  name: z.string(),
+  price: z.number(),
+});
+
+const data = await runCoderAgent("Hotel XYZ costs $200", Schema);
+```
+
+## Your Local Models
+| Model | Variable | Use For |
+|-------|----------|---------|
+| qwen2.5:7b | OLLAMA_MODEL_PRIMARY | General chat |
+| devstral-small-2:24b | OLLAMA_MODEL_CODER | Code/extraction |
+| qwen3:14b | OLLAMA_MODEL_REASONING | Complex tasks |
+| qwen3-vl:8b | OLLAMA_MODEL_VISION | Images |
+
+## Switching Modes
+```bash
+# .env.local for development
+OLLAMA_MODE=local
+
+# Vercel env vars for production
+OLLAMA_MODE=cloud
+OLLAMA_API_KEY=your-key
+```

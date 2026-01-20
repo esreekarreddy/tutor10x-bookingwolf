@@ -1,0 +1,31 @@
+---
+description: "CRITICAL: Read before every git commit"
+globs: "**/*"
+alwaysApply: true
+---
+
+# Commit Safety Rules
+
+## NEVER COMMIT
+- `.cursor/` folder (local AI rules)
+- `.antigravity/` folder (local skills)
+- `.env.local` or `.env` (secrets)
+- `node_modules/`
+
+## BEFORE COMMITTING
+1. Run `git status` to verify what's being added
+2. Ensure `.cursor/` and `.antigravity/` show as "ignored"
+3. If they appear in staged files, run `git reset HEAD`
+
+## DEPLOYMENT SWITCH
+Before deploying to Vercel, remind user to:
+1. Set `OLLAMA_MODE=cloud` in Vercel env
+2. Set `OLLAMA_API_KEY` in Vercel env
+3. Cloud models will be used automatically
+
+## SAFE COMMIT PATTERN
+```bash
+git add src/ package.json .gitignore .env.example README.md
+git commit -m "message"
+git push origin main
+```

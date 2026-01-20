@@ -33,6 +33,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# AI IDE folders (DO NOT COMMIT - contains local rules/skills)
-#.cursor/
-#.antigravity/
+# AI IDE folders - included in repo for project-specific rules
+# .cursor/
+# .antigravity/

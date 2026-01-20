@@ -2,7 +2,9 @@
 
 **AI-Powered Content Intelligence System for BookingWolf**
 
-*Built for Tutor10X One-Day Internship Hackathon | BookingWolf Inc. | January 20, 2026*
+🔗 **Live Demo:** [contentwolfy.vercel.app](https://contentwolfy.vercel.app)
+
+*Built for Tutor10X One-Day Internship Hackathon | BookingWolf Inc. | January 20, 2026 | Built in 3 hours*
 
 ---
 

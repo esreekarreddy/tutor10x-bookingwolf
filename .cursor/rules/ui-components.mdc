@@ -1,0 +1,49 @@
+---
+description: "UI component patterns for rapid development"
+globs: "src/components/**/*.tsx"
+---
+
+# UI Component Rules
+
+## Styling
+- Tailwind CSS utility classes only
+- No inline styles or CSS modules
+- Use cn() helper for conditional classes
+
+## Icons
+- Import from lucide-react
+- Example: import { Search, MapPin, Calendar } from "lucide-react"
+
+## Responsive Pattern
+```tsx
+<div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  {children}
+</div>
+```
+
+## Card Pattern
+```tsx
+<div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+  {content}
+</div>
+```
+
+## Glass Effect Pattern
+```tsx
+<div className="bg-white/10 backdrop-blur-lg rounded-2xl p-8 border border-white/20">
+  {content}
+</div>
+```
+
+## Button Variants
+- Primary: className="bg-wolf-accent hover:bg-wolf-accent/90 text-white"
+- Secondary: className="bg-white/10 hover:bg-white/20 text-white"
+- Outline: className="border border-white/20 hover:bg-white/10 text-white"
+
+## Form Input
+```tsx
+<input 
+  className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-wolf-accent"
+  placeholder="Enter text..."
+/>
+```
